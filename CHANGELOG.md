@@ -5,6 +5,16 @@ All notable changes to this package are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-25
+
+### Fixed
+
+- Links styled as buttons (`<a class="btn btn-primary">`) had their text in the
+  link colour, in the editor and in `SuneditorContent`: on a primary button, the
+  colour of its own background. SunEditor's `.sun-editor-editable a` rule is
+  outside of the cascade layers HumHub 1.20 puts its styles in, so it won
+  against `.btn`. `theme.css` now gives these links the colours of their button.
+
 ## [1.5.0] - 2026-11-09
 
 ### Added
@@ -307,6 +317,7 @@ option this package sets and to each other:
 - Initial release: `SuneditorField`/`SuneditorContent` widgets, the generic
   upload `Action`, and the `EditorFileHelper` file-lifecycle helper.
 
+[1.5.1]: https://github.com/cuzy-app/humhub-suneditor/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/cuzy-app/humhub-suneditor/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/cuzy-app/humhub-suneditor/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/cuzy-app/humhub-suneditor/compare/v1.3.2...v1.4.0

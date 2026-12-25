@@ -204,3 +204,27 @@ html .sun-editor-editable table th {
     background-color: var(--bs-primary);
     color: var(--hh-primary-contrast);
 }
+
+/* Links styled as buttons (`<a class="btn btn-primary">`) keep the text colour
+   of their button. SunEditor colours every link of the content; HumHub's `.btn`
+   rules are in a cascade layer since 1.20 and lose against any rule outside of
+   the layers, which left e.g. a primary button with its text in the link colour,
+   the same as its background. Bootstrap's tokens are read here, so each variant
+   and both colour modes are covered. Not on `.on` (the link being edited), which
+   gets SunEditor's own background. */
+html .sun-editor-editable a.btn:not(.on) {
+    color: var(--bs-btn-color);
+    text-decoration: none;
+}
+
+html .sun-editor-editable a.btn:not(.on):hover {
+    color: var(--bs-btn-hover-color);
+}
+
+html .sun-editor-editable a.btn:not(.on):is(:active, .active) {
+    color: var(--bs-btn-active-color);
+}
+
+html .sun-editor-editable a.btn.disabled:not(.on) {
+    color: var(--bs-btn-disabled-color);
+}
